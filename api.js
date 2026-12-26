@@ -1,6 +1,6 @@
-// api.js — طبقة الربط مع Cloudflare Worker + وضع تجريبي محلي تلقائي (ES2017)
+// api.js — طبقة الربط مع Cloudflare Worker + VAPID Web Push (ES2017)
 var SAGHBINI_API = (function () {
-  var DEFAULT_BASE = "https://saghbini-salkhad-api.YOUR-SUBDOMAIN.workers.dev";
+  var DEFAULT_BASE = "https://saghbini-salkhad-api.saghbinisalkhad.workers.dev";
 
   function getBase() {
     var saved = localStorage.getItem("saghbini_api_base");
@@ -57,30 +57,49 @@ var SAGHBINI_API = (function () {
     return out;
   }
 
+  function postMetaToSw(reg, role, phone) {
+    var worker = reg.active || reg.waiting || reg.installing;
+    if (worker) {
+      worker.postMessage({
+        type: "SET_PUSH_META",
+        role: role,
+        phone: phone || "",
+        apiBase: getBase()
+      });
+    }
+  }
+
   function enablePush(role, phone) {
     if (!isCloudConfigured()) {
-      return Promise.reject(new Error("يرجى ربط رابط Cloudflare Worker أولاً من الإعدادات لتفعيل الإشعارات"));
+      return Promise.reject(new Error("يرجى ربط رابط Cloudflare Worker أولاً"));
     }
     if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
-      return Promise.reject(new Error("المتصفح لا يدعم إشعارات الخلفية"));
+      return Promise.reject(new Error("المتصفح لا يدعم إشعارات الخلفية (على الآيفون ثبّت التطبيق على الشاشة الرئيسية أولاً)"));
     }
     return Notification.requestPermission().then(function (perm) {
       if (perm !== "granted") throw new Error("لم يتم منح إذن الإشعارات");
-      return navigator.serviceWorker.register("./sw.js");
+      return navigator.serviceWorker.register("./sw.js").then(function () {
+        return navigator.serviceWorker.ready;
+      });
     }).then(function (reg) {
-      var worker = reg.active || reg.waiting || reg.installing;
-      if (worker) {
-        worker.postMessage({ type: "SET_PUSH_META", role: role, phone: phone || "", apiBase: getBase() });
-      }
+      postMetaToSw(reg, role, phone);
       return req("/api/push/public-key", "GET").then(function (res) {
         if (!res.publicKey) throw new Error("مفتاح VAPID غير مضبوط في السيرفر");
-        return reg.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: urlBase64ToUint8Array(res.publicKey)
+        var appServerKey = urlBase64ToUint8Array(res.publicKey);
+        return reg.pushManager.getSubscription().then(function (existing) {
+          if (existing) return existing;
+          return reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: appServerKey
+          });
         });
       });
     }).then(function (sub) {
-      return req("/api/push/subscribe", "POST", { subscription: sub, role: role, phone: phone || "" });
+      return req("/api/push/subscribe", "POST", {
+        subscription: sub,
+        role: role,
+        phone: phone || ""
+      });
     });
   }
 
@@ -104,6 +123,7 @@ var SAGHBINI_API = (function () {
     },
     createOrder: function (orderData) { return req("/api/orders", "POST", orderData); },
     updateOrder: function (id, patchData) { return req("/api/orders/" + encodeURIComponent(id), "PATCH", patchData); },
-    enablePush: enablePush
+    enablePush: enablePush,
+    testAdminPush: function () { return req("/api/push/test", "POST", {}); }
   };
 })();

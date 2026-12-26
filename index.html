@@ -7,6 +7,10 @@
   <title>مؤسسة السغبيني التجارية - فرع صلخد</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="apple-touch-icon" href="logo-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="السغبيني صلخد">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -398,7 +402,8 @@
       </div>
     </div>
     <div class="header-actions">
-      <span id="connBadge" class="mode-pill">تجريبي محلي</span>
+      <button id="btnInstallPwa" class="btn btn-gold btn-sm hidden" type="button">تثبيت التطبيق</button>
+      <span id="connBadge" class="mode-pill">متصل بالسحابة</span>
       <button id="btnAdminExit" class="btn btn-gold btn-sm hidden" type="button">خروج الأدمن</button>
     </div>
   </div>
@@ -470,7 +475,7 @@
         <div style="font-size:16px; font-weight:bold; color:#f3df9b;">لوحة الموزّع وإدارة الرشيد – فرع صلخد</div>
         <div style="font-size:12px; color:#c7d6d1;">تأكيد الاستلام والتجهيز، التسعير، النسخ/التصدير للرشيد، وطباعة الوصل</div>
       </div>
-      <button id="btnAdminPush" class="btn btn-gold btn-sm" type="button">تفعيل إشعارات الطلبات الجديدة</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;"><button id="btnAdminPush" class="btn btn-gold btn-sm" type="button">تفعيل الإشعارات</button><button id="btnTestPush" class="btn btn-outline btn-sm" type="button">تجربة إشعار</button></div>
     </div>
   </div>
 
@@ -1493,6 +1498,39 @@
       }
     });
   }
+
+  // --- PWA Auto-Registration & Install Prompt ---
+  var deferredPrompt = null;
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(function () {});
+  }
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    $("btnInstallPwa").classList.remove("hidden");
+  });
+  $("btnInstallPwa").onclick = function () {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function () {
+      deferredPrompt = null;
+      $("btnInstallPwa").classList.add("hidden");
+    });
+  };
+  window.addEventListener("appinstalled", function () {
+    $("btnInstallPwa").classList.add("hidden");
+    toast("تم تثبيت التطبيق على جهازك بنجاح");
+  });
+
+  $("btnTestPush").onclick = function () {
+    SAGHBINI_API.testAdminPush().then(function (res) {
+      if (res.sent > 0) {
+        toast("تم إرسال إشعار تجريبي إلى " + res.sent + " جهاز");
+      } else {
+        toast("لا يوجد أجهزة مشتركَة بعد — اضغط تفعيل الإشعارات أولاً");
+      }
+    }).catch(function (e) { toast(e.message || "فشل اختبار الإشعار"); });
+  };
 
   // --- Init ---
   $("custName").value = localStorage.getItem("saghbini_cust_name") || "";

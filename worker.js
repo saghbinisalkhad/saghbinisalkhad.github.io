@@ -1,5 +1,5 @@
-// worker.js — مؤسسة السغبيني التجارية (فرع صلخد)
-// Cloudflare Worker + KV (SAGHBINI_KV) + HMAC-SHA256 Admin Auth + Zero-Dependency VAPID Push
+// worker.js — مؤسسة السغبيني التجارية (فرع صلخد) v2
+// Cloudflare Worker + KV (SAGHBINI_KV) + HMAC-SHA256 Admin Auth + VAPID Web Push (with auto-pruning & test endpoint)
 
 const DEFAULT_PRODUCTS = [
   { itemNo: "02102", code: "2101", name: "تي اس طويل فضي", unit: "كروز", warehouse: "1", price: 82000, category: "دخان" },
@@ -62,7 +62,9 @@ async function verifyAdmin(request, env) {
 }
 
 async function sendVapidPush(subscription, env) {
-  if (!env.VAPID_PRIVATE_JWK || !env.VAPID_PUBLIC_KEY || !subscription || !subscription.endpoint) return;
+  if (!env.VAPID_PRIVATE_JWK || !env.VAPID_PUBLIC_KEY || !subscription || !subscription.endpoint) {
+    return { ok: false, status: 0, reason: "VAPID keys missing" };
+  }
   try {
     const endpointUrl = new URL(subscription.endpoint);
     const aud = endpointUrl.origin;
@@ -71,7 +73,7 @@ async function sendVapidPush(subscription, env) {
     const claims = strToB64url(JSON.stringify({
       aud,
       exp,
-      sub: env.VAPID_SUBJECT || "mailto:admin@saghbini.local"
+      sub: env.VAPID_SUBJECT || "mailto:saghbini.salkhad@gmail.com"
     }));
     const unsigned = header + "." + claims;
 
@@ -84,23 +86,37 @@ async function sendVapidPush(subscription, env) {
     );
     const jwt = unsigned + "." + b64url(new Uint8Array(sigBuf));
 
-    await fetch(subscription.endpoint, {
+    const res = await fetch(subscription.endpoint, {
       method: "POST",
       headers: {
         "TTL": "86400",
+        "Urgency": "high",
         "Content-Length": "0",
         "Authorization": `vapid t=${jwt}, k=${env.VAPID_PUBLIC_KEY}`
       }
     });
+    return { ok: res.ok, status: res.status };
   } catch (e) {
-    // ignore expired subscriptions
+    return { ok: false, status: 500, reason: String(e && e.message ? e.message : e) };
   }
 }
 
 async function notifyTarget(env, kvSubKey, kvMsgKey, notifObj) {
   await env.SAGHBINI_KV.put(kvMsgKey, JSON.stringify({ ...notifObj, ts: Date.now() }));
   const subs = (await env.SAGHBINI_KV.get(kvSubKey, "json")) || [];
-  await Promise.all(subs.map(s => sendVapidPush(s, env)));
+  if (!subs.length) return { sent: 0, results: [] };
+
+  const results = await Promise.all(subs.map(async (s) => {
+    const r = await sendVapidPush(s, env);
+    return { endpoint: s.endpoint, ...r };
+  }));
+
+  // Auto-prune expired/unsubscribed endpoints (404 / 410)
+  const alive = subs.filter((s, idx) => results[idx].status !== 404 && results[idx].status !== 410);
+  if (alive.length !== subs.length) {
+    await env.SAGHBINI_KV.put(kvSubKey, JSON.stringify(alive));
+  }
+  return { sent: results.filter(r => r.ok).length, total: subs.length, results };
 }
 
 export default {
@@ -110,7 +126,12 @@ export default {
     const path = url.pathname;
 
     if (path === "/api/health") {
-      return jsonRes({ ok: true, branch: "فرع صلخد", phone: "380279" });
+      return jsonRes({
+        ok: true,
+        branch: "فرع صلخد",
+        phone: "380279",
+        pushReady: Boolean(env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_JWK)
+      });
     }
     if (path === "/api/push/public-key") {
       return jsonRes({ publicKey: env.VAPID_PUBLIC_KEY || "" });
@@ -290,7 +311,16 @@ export default {
         list.push(subscription);
         await env.SAGHBINI_KV.put(kvKey, JSON.stringify(list.slice(-10)));
       }
-      return jsonRes({ ok: true });
+      return jsonRes({ ok: true, count: list.length });
+    }
+
+    if (path === "/api/push/test" && request.method === "POST") {
+      if (!(await verifyAdmin(request, env))) return jsonRes({ error: "غير مصرح" }, 401);
+      const report = await notifyTarget(env, "push:admin", "notif:admin", {
+        title: "اختبار إشعارات مؤسسة السغبيني",
+        body: "الإشعارات الخلفية شغّالة بنجاح 100%"
+      });
+      return jsonRes({ ok: true, ...report });
     }
 
     if (path === "/api/push/latest" && request.method === "GET") {

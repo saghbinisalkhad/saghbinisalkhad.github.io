@@ -1,25 +1,16 @@
-# تطبيق مؤسسة السغبيني التجارية – فرع صلخد
+# تطبيق مؤسسة السغبيني التجارية – فرع صلخد (PWA v2)
 
-تطبيق ويب خفيف (PWA) لطلبات الجملة (التبغ والمشروبات) مع ربط مباشر ببرنامج **الرشيد** (نسخ ولصق + تصدير Excel/CSV) وطباعة الوصل الحراري (80mm)، وإشعارات خلفية (VAPID Web Push) عبر **Cloudflare Workers + KV**.
+تطبيق ويب تقدمي (PWA) مربوط جاهز على:
+- **الواجهة:** `https://saghbinisalkhad.github.io`
+- **السيرفر (Cloudflare Worker):** `https://saghbini-salkhad-api.saghbinisalkhad.workers.dev`
 
-## محتويات الحزمة
-- `index.html`: الواجهة الكاملة (واجهة الزبون + لوحة الموزّع المخفية بـ 5 ضغطات على الشعار).
-- `api.js`: طبقة الربط مع Cloudflare Worker (مع وضع تجريبي محلي تلقائي لحين ربط السيرفر).
-- `sw.js`: Service Worker لإشعارات الخلفية وتحديث الطلبات تلقائياً.
-- `manifest.json`, `logo.svg`, `logo-192.png`, `logo-512.png`: ملفات التثبيت كـ PWA على الموبايل والكمبيوتر.
-- `worker.js`: كود السيرفر للرفع على Cloudflare Workers.
+## التحديثات في هذه النسخة (v2)
+1. **PWA كامل وقابل للتثبيت:** تسجيل تلقائي للـ Service Worker، تخزين مؤقت لملفات الواجهة للعمل السريع على الـ 3G، وزر **تثبيت التطبيق** في الشريط العلوي.
+2. **إصلاح وتقوية إشعارات الخلفية (VAPID Web Push):**
+   - حفظ هوية الإشعارات (أدمن / رقم زبون) داخل Cache API في `sw.js` حتى لا تضيع عند نوم الـ Service Worker.
+   - انتظار `navigator.serviceWorker.ready` قبل الاشتراك لتجنب أخطاء التفعيل من أول مرة.
+   - إضافة `Urgency: high` وحذف الاشتراكات المنتهية تلقائياً في `worker.js`، مع زر **تجربة إشعار** داخل لوحة الأدمن.
 
-## خطوات التشغيل السريع
-1. **GitHub Pages:** ارفع كل الملفات (ما عدا `worker.js` اختياري) لمستودع Public وفعّل GitHub Pages من `Settings -> Pages -> main / root`.
-2. **Cloudflare Worker:**
-   - أنشئ KV Namespace باسم `SAGHBINI_KV`.
-   - أنشئ Worker جديد والصق فيه محتوى `worker.js`، ثم اربط `SAGHBINI_KV` من `Settings -> Bindings`.
-   - أضف المتغيرات السرية في `Settings -> Variables & Secrets`:
-     - `ADMIN_PASS` (رمز دخول الأدمن)
-     - `AUTH_SECRET` (نص عشوائي طويل)
-     - `VAPID_PUBLIC_KEY` و `VAPID_PRIVATE_JWK`
-     - `VAPID_SUBJECT` (مثل `mailto:saghbini.salkhad@gmail.com`)
-3. **الربط:** ضع رابط الـ `workers.dev` داخل `api.js` و `sw.js` (أو أدخله مباشرةً من تبويب **المواد والإعدادات** بلوحة الأدمن).
-
-## دخول الأدمن
-اضغط **5 مرات متتالية على الشعار (اللوغو)** في أعلى التطبيق وأدخل رمز المرور (الافتراضي بالوضع التجريبي: `1234`).
+## خطوات التحديث السريع
+1. ارفع كل الملفات (ما عدا `worker.js`) إلى مستودع `saghbinisalkhad.github.io` واستبدل القديمة.
+2. انسخ محتوى `worker.js` المحدّث إلى Cloudflare Worker واضغط **Deploy** (نفس المتغيرات والـ KV بدون أي تغيير).
