@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f1c19">
+  <title>مؤسسة السغبيني التجارية - فرع صلخد</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+      background: #f3f5f4;
+      color: #162420;
+      line-height: 1.5;
+    }
+    :root {
+      --bg-dark: #0f1c19;
+      --bg-card: #162a25;
+      --gold: #d4af37;
+      --gold-light: #f3df9b;
+      --emerald: #10b981;
+      --border: #dce3e0;
+      --muted: #5f6f6a;
+    }
+    .app-header {
+      background: linear-gradient(135deg, #0b1714 0%, #152e27 100%);
+      color: #fff;
+      padding: 12px 14px;
+      border-bottom: 2px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      object-fit: cover;
+      background: #0b1714;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 16px; font-weight: bold; color: var(--gold-light); line-height: 1.25; }
+    .brand-sub { font-size: 11px; color: #c7d6d1; margin-top: 2px; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s;
+    }
+    .btn:active { opacity: 0.8; }
+    .btn-gold { background: var(--gold); color: #0b1714; }
+    .btn-dark { background: var(--bg-dark); color: var(--gold-light); border: 1px solid var(--gold); }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-outline { background: #fff; color: #162420; border: 1px solid var(--border); }
+    .btn-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-block { width: 100%; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 12px 86px;
+      width: 100%;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 110px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #162420;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--bg-dark);
+      color: var(--gold-light);
+      border-color: var(--gold);
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      width: 100%;
+    }
+    .card-dark {
+      background: linear-gradient(135deg, #0f1c19, #183029);
+      color: #fff;
+      border: 1px solid var(--gold);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: bold; color: var(--muted); margin-bottom: 4px; }
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5d1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+      color: #162420;
+    }
+    .textarea { min-height: 90px; resize: vertical; }
+    .chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--bg-dark);
+      color: var(--gold-light);
+      border-color: var(--gold);
+    }
+    .product-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid #edf1ef;
+    }
+    .product-row:last-child { border-bottom: none; }
+    .prod-info { flex: 1; min-width: 0; }
+    .prod-name { font-size: 14px; font-weight: bold; color: #0f1c19; }
+    .prod-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid #cbd5d1;
+      background: #f8faf9;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .qty-half { width: auto; padding: 0 7px; font-size: 11px; color: #0f5132; border-color: #a7f3d0; background: #ecfdf5; }
+    .qty-val {
+      min-width: 38px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0f1c19;
+      color: #fff;
+      border-top: 2px solid var(--gold);
+      padding: 10px 14px;
+      z-index: 45;
+    }
+    .cart-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+    .b-new { background: #fef3c7; color: #92400e; }
+    .b-received { background: #e0f2fe; color: #075985; }
+    .b-prepared { background: #d1fae5; color: #065f46; }
+    .b-approved { background: #0f1c19; color: var(--gold-light); border: 1px solid var(--gold); }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin: 10px 0;
+    }
+    .step {
+      text-align: center;
+      padding: 6px 4px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: bold;
+      background: #edf1ef;
+      color: #6b7c76;
+    }
+    .step.done { background: #d1fae5; color: #065f46; }
+    .step.current { background: #0f1c19; color: var(--gold-light); }
+
+    /* Admin Order Items: Desktop Table vs Mobile Cards */
+    .desktop-table-wrap { width: 100%; overflow-x: auto; }
+    table.admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.admin-table th, table.admin-table td {
+      border-bottom: 1px solid #e5ebe8;
+      padding: 8px 6px;
+      text-align: right;
+    }
+    table.admin-table th { background: #f4f7f6; font-size: 12px; color: #364742; }
+    .num-input {
+      width: 78px;
+      padding: 6px;
+      border: 1px solid #cbd5d1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      text-align: center;
+    }
+    .mobile-items { display: none; }
+    @media (max-width: 720px) {
+      .desktop-table-wrap { display: none; }
+      .mobile-items { display: block; }
+    }
+    .m-item-card {
+      border: 1px solid #e2e8e5;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      background: #fafcfb;
+    }
+    .m-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .m-item-inputs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; align-items: end; }
+    .m-item-inputs .num-input { width: 100%; }
+
+    .status-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+    @media (max-width: 540px) {
+      .status-actions { grid-template-columns: 1fr; }
+    }
+    .export-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 16, 14, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 420px;
+      padding: 18px;
+      border-top: 4px solid var(--gold);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f1c19;
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: bold;
+      z-index: 200;
+      display: none;
+      max-width: 92%;
+      text-align: center;
+    }
+    .hidden { display: none !important; }
+    .mode-pill {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(212,175,55,0.18);
+      color: var(--gold-light);
+      border: 1px solid rgba(212,175,55,0.4);
+    }
+
+    /* Thermal Receipt 80mm Print */
+    #receiptPrintArea { display: none; }
+    .receipt-box {
+      width: 78mm;
+      margin: 0 auto;
+      background: #fff;
+      color: #000;
+      padding: 6px;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 12px;
+      direction: rtl;
+    }
+    .receipt-box h3 { text-align: center; font-size: 15px; margin-bottom: 2px; }
+    .receipt-box .r-sub { text-align: center; font-size: 11px; margin-bottom: 6px; }
+    .receipt-box .r-meta { border-top: 1px dashed #000; border-bottom: 1px dashed #000; padding: 5px 0; margin: 6px 0; font-size: 11px; }
+    .receipt-box table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .receipt-box th, .receipt-box td { border-bottom: 1px solid #ccc; padding: 4px 2px; text-align: right; }
+    .receipt-box .r-foot { border-top: 1px dashed #000; margin-top: 6px; padding-top: 6px; font-size: 12px; }
+    .receipt-box .r-center { text-align: center; margin-top: 8px; font-size: 11px; }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #receiptPrintArea, #receiptPrintArea * { visibility: visible !important; }
+      #receiptPrintArea {
+        display: block !important;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 80mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div id="brandLogoTap" class="brand-box" title="مؤسسة السغبيني التجارية">
+      <img id="headerLogoImg" class="brand-logo" src="logo.svg" alt="شعار مؤسسة السغبيني">
+      <div>
+        <div class="brand-title">مؤسسة السغبيني التجارية</div>
+        <div class="brand-sub">فرع صلخد • أرضي: 380279 • خدمة الزبائن: 0997926150</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="connBadge" class="mode-pill">تجريبي محلي</span>
+      <button id="btnAdminExit" class="btn btn-gold btn-sm hidden" type="button">خروج الأدمن</button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== CUSTOMER VIEW ==================== -->
+<main id="customerView" class="container">
+  <div class="tabs">
+    <button id="tabShopBtn" class="tab-btn active" type="button">طلب بضاعة</button>
+    <button id="tabMyOrdersBtn" class="tab-btn" type="button">طلباتي (<span id="myOrdersCount">0</span>)</button>
+  </div>
+
+  <!-- Customer Shop Tab -->
+  <section id="custShopTab">
+    <div class="card">
+      <div class="grid-2">
+        <div class="field">
+          <label>اسم المحل / الزبون</label>
+          <input id="custName" class="input" type="text" placeholder="مثال: محل أبو طارق - وسط صلخد">
+        </div>
+        <div class="field">
+          <label>رقم الموبايل (لمتابعة طلباتك والإشعارات)</label>
+          <input id="custPhone" class="input" type="tel" placeholder="09xxxxxxxx">
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+        <button id="btnRepeatLast" class="btn btn-outline btn-sm" type="button">تكرار آخر طلب</button>
+        <button id="btnCustPush" class="btn btn-dark btn-sm" type="button">تفعيل إشعارات الطلبات</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="field">
+        <input id="searchInput" class="input" type="search" placeholder="ابحث عن صنف (مثال: تي اس، مانشستر، معسل، عرق)...">
+      </div>
+      <div id="categoryChips" class="chips"></div>
+      <div id="productsList"></div>
+    </div>
+  </section>
+
+  <!-- Customer My Orders Tab -->
+  <section id="custOrdersTab" class="hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <strong>سجل طلباتك</strong>
+      <button id="btnRefreshCustOrders" class="btn btn-outline btn-sm" type="button">تحديث</button>
+    </div>
+    <div id="myOrdersList"></div>
+  </section>
+
+  <div id="cartBar" class="cart-bar hidden">
+    <div class="cart-inner">
+      <div>
+        <div style="font-size:13px; font-weight:bold; color:#f3df9b;">السلة: <span id="cartCount">0</span> أصناف (<span id="cartQtySum">0</span> وحدة)</div>
+        <div style="font-size:11px; color:#c7d6d1;">التسعير يثبّت عند اعتماد الموزّع</div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button id="btnClearCart" class="btn btn-outline btn-sm" type="button">تفريغ</button>
+        <button id="btnSubmitOrder" class="btn btn-gold" type="button">إرسال الطلب</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ==================== ADMIN VIEW ==================== -->
+<main id="adminView" class="container hidden">
+  <div class="card card-dark">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <div>
+        <div style="font-size:16px; font-weight:bold; color:#f3df9b;">لوحة الموزّع وإدارة الرشيد – فرع صلخد</div>
+        <div style="font-size:12px; color:#c7d6d1;">تأكيد الاستلام والتجهيز، التسعير، النسخ/التصدير للرشيد، وطباعة الوصل</div>
+      </div>
+      <button id="btnAdminPush" class="btn btn-gold btn-sm" type="button">تفعيل إشعارات الطلبات الجديدة</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button id="admTabOrdersBtn" class="tab-btn active" type="button">الطلبات الواردة</button>
+    <button id="admTabProductsBtn" class="tab-btn" type="button">المواد والإعدادات</button>
+  </div>
+
+  <!-- Admin Orders Tab -->
+  <section id="admOrdersTab">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+      <div id="adminFilterChips" class="chips" style="margin-bottom:0;"></div>
+      <button id="btnRefreshAdmin" class="btn btn-outline btn-sm" type="button">تحديث الطلبات</button>
+    </div>
+
+    <div id="adminOrdersList"></div>
+    <div id="adminOrderDetail"></div>
+  </section>
+
+  <!-- Admin Products & Settings Tab -->
+  <section id="admProductsTab" class="hidden">
+    <div class="card">
+      <strong style="display:block; margin-bottom:8px;">1. ربط السيرفر (Cloudflare Worker)</strong>
+      <div class="field">
+        <label>رابط الـ Worker (مثال: https://saghbini-salkhad-api.xxx.workers.dev)</label>
+        <input id="apiBaseInput" class="input" type="url" dir="ltr" placeholder="https://saghbini-salkhad-api.xxx.workers.dev">
+      </div>
+      <button id="btnSaveApiBase" class="btn btn-dark btn-sm" type="button">حفظ الرابط وإعادة التحميل</button>
+    </div>
+
+    <div class="card">
+      <strong style="display:block; margin-bottom:8px;">2. استيراد ودمج المواد من برنامج الرشيد (حسب رقم المادة)</strong>
+      <p style="font-size:12px; color:#5f6f6a; margin-bottom:8px;">
+        انسخ الأعمدة من إكسل والصقها هنا (الترتيب: رقم المادة، كود المادة، اسم المادة، الوحدة، ر.م، السعر) أو ارفع ملف CSV. المواد بدون كود تُترك فارغة تلقائياً.
+      </p>
+      <div class="field">
+        <textarea id="pasteImportText" class="textarea" placeholder="02102	2101	تي اس طويل فضي	كروز	1	82000"></textarea>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button id="btnPasteImport" class="btn btn-emerald btn-sm" type="button">استيراد ودمج النص الملصق</button>
+        <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+          رفع ملف CSV
+          <input id="csvFileInput" type="file" accept=".csv,.txt" style="display:none;">
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong style="display:block; margin-bottom:8px;">3. إضافة / تعديل صنف يدوي</strong>
+      <div class="grid-2">
+        <div class="field"><label>رقم المادة (أساسي)</label><input id="pItemNo" class="input" type="text" placeholder="02199"></div>
+        <div class="field"><label>كود المادة (اختياري)</label><input id="pCode" class="input" type="text" placeholder="اتركه فارغاً إن لم يوجد"></div>
+        <div class="field"><label>اسم المادة</label><input id="pName" class="input" type="text" placeholder="اسم الصنف"></div>
+        <div class="field"><label>الوحدة</label><input id="pUnit" class="input" type="text" value="كروز"></div>
+        <div class="field"><label>التصنيف</label><input id="pCat" class="input" type="text" value="دخان"></div>
+        <div class="field"><label>السعر الافتراضي (ل.س)</label><input id="pPrice" class="input" type="number" value="0"></div>
+      </div>
+      <button id="btnAddSingleProd" class="btn btn-dark btn-sm" type="button">حفظ الصنف</button>
+    </div>
+
+    <div class="card">
+      <strong style="display:block; margin-bottom:8px;">4. تخصيص الشعار (اللوغو)</strong>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+          رفع صورة الشعار الأصلية
+          <input id="logoFileInput" type="file" accept="image/*" style="display:none;">
+        </label>
+        <button id="btnResetLogo" class="btn btn-danger btn-sm" type="button">استعادة الشعار الافتراضي</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong style="display:block; margin-bottom:8px;">قائمة المواد الحالية (<span id="adminProdCount">0</span>)</strong>
+      <div id="adminProductsList"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Admin Login Modal (Hidden: opens on 5 logo taps) -->
+<div id="adminLoginModal" class="modal-backdrop">
+  <div class="modal-box">
+    <h3 style="margin-bottom:8px; color:#0f1c19;">دخول لوحة الموزّع (الأدمن)</h3>
+    <p style="font-size:12px; color:#5f6f6a; margin-bottom:12px;">أدخل رمز المرور السري (الافتراضي بالتجربة: 1234)</p>
+    <div class="field">
+      <input id="adminPassInput" class="input" type="password" placeholder="رمز المرور">
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button id="btnDoAdminLogin" class="btn btn-dark" style="flex:1;" type="button">دخول</button>
+      <button id="btnCancelAdminLogin" class="btn btn-outline" type="button">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- Thermal Receipt Preview Modal -->
+<div id="receiptModal" class="modal-backdrop">
+  <div class="modal-box" style="max-width:360px;">
+    <div id="receiptModalContent"></div>
+    <div style="display:flex; gap:8px; margin-top:12px;">
+      <button id="btnPrintNow" class="btn btn-dark" style="flex:1;" type="button">طباعة الوصل (80mm)</button>
+      <button id="btnCloseReceipt" class="btn btn-outline" type="button">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden Print Area -->
+<div id="receiptPrintArea"></div>
+
+<script src="api.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var DEFAULT_PRODUCTS = [
+    { itemNo: "02102", code: "2101", name: "تي اس طويل فضي", unit: "كروز", warehouse: "1", price: 82000, category: "دخان" },
+    { itemNo: "02101", code: "2100", name: "تي اس طويل ازرق", unit: "كروز", warehouse: "1", price: 82000, category: "دخان" },
+    { itemNo: "02091", code: "2090", name: "مانشستر قصير نقستين", unit: "كروز", warehouse: "1", price: 100000, category: "دخان" },
+    { itemNo: "02095", code: "2094", name: "كابتن بلاك كولد", unit: "كروز", warehouse: "1", price: 89500, category: "دخان" },
+    { itemNo: "02139", code: "2138", name: "1970 كوين ابيض", unit: "كروز", warehouse: "1", price: 88000, category: "دخان" },
+    { itemNo: "02088", code: "2087", name: "مانشستر كوين كريمي", unit: "كروز", warehouse: "1", price: 55000, category: "دخان" },
+    { itemNo: "02116", code: "2115", name: "ماستر رفيع ازرق /مخصص", unit: "كروز", warehouse: "1", price: 97000, category: "دخان" },
+    { itemNo: "02125", code: "2124", name: "سيدرز قصير", unit: "كروز", warehouse: "1", price: 95000, category: "دخان" },
+    { itemNo: "02086", code: "2085", name: "مانشستر طويل فضي", unit: "كروز", warehouse: "1", price: 77000, category: "دخان" },
+    { itemNo: "02074", code: "2074", name: "كينغ دوم كوين ابيض", unit: "كروز", warehouse: "1", price: 88000, category: "دخان" },
+    { itemNo: "02163", code: "", name: "معسل فاخر تفاحتين مثلج", unit: "كروز", warehouse: "1", price: 233000, category: "معسل" },
+    { itemNo: "03002", code: "", name: "عرق ريان نص ليتر", unit: "نص ليتر", warehouse: "1", price: 26000, category: "مشروبات" }
+  ];
+
+  var DEMO_ORDERS = [
+    {
+      id: "ORD-7211",
+      invoiceNo: 7211,
+      customerName: "محل أبو طارق - وسط صلخد",
+      customerPhone: "0933000111",
+      accountNo: "161125",
+      status: "new",
+      createdAt: "2026-12-26T18:10:00.000Z",
+      receivedAt: null,
+      preparedAt: null,
+      approvedAt: null,
+      items: [
+        { itemNo: "02102", code: "2101", name: "تي اس طويل فضي", unit: "كروز", warehouse: "1", qty: 2, price: 82000, total: 164000 },
+        { itemNo: "02163", code: "", name: "معسل فاخر تفاحتين مثلج", unit: "كروز", warehouse: "1", qty: 0.5, price: 233000, total: 116500 },
+        { itemNo: "03002", code: "", name: "عرق ريان نص ليتر", unit: "نص ليتر", warehouse: "1", qty: 10, price: 26000, total: 260000 }
+      ],
+      totalAmount: 540500
+    },
+    {
+      id: "ORD-7210",
+      invoiceNo: 7210,
+      customerName: "شادي عيد المحترم",
+      customerPhone: "0997926150",
+      accountNo: "161121",
+      status: "approved",
+      createdAt: "2026-12-26T10:54:33.000Z",
+      receivedAt: "2026-12-26T11:00:00.000Z",
+      preparedAt: "2026-12-26T11:15:00.000Z",
+      approvedAt: "2026-12-26T11:25:00.000Z",
+      items: [
+        { itemNo: "02102", code: "2101", name: "تي اس طويل فضي", unit: "كروز", warehouse: "1", qty: 1, price: 82000, total: 82000 },
+        { itemNo: "02101", code: "2100", name: "تي اس طويل ازرق", unit: "كروز", warehouse: "1", qty: 1, price: 82000, total: 82000 },
+        { itemNo: "02091", code: "2090", name: "مانشستر قصير نقستين", unit: "كروز", warehouse: "1", qty: 1, price: 100000, total: 100000 },
+        { itemNo: "02095", code: "2094", name: "كابتن بلاك كولد", unit: "كروز", warehouse: "1", qty: 1, price: 89500, total: 89500 },
+        { itemNo: "02139", code: "2138", name: "1970 كوين ابيض", unit: "كروز", warehouse: "1", qty: 1, price: 88000, total: 88000 },
+        { itemNo: "02088", code: "2087", name: "مانشستر كوين كريمي", unit: "كروز", warehouse: "1", qty: 1, price: 55000, total: 55000 },
+        { itemNo: "02116", code: "2115", name: "ماستر رفيع ازرق /مخصص", unit: "كروز", warehouse: "1", qty: 1, price: 97000, total: 97000 },
+        { itemNo: "02125", code: "2124", name: "سيدرز قصير", unit: "كروز", warehouse: "1", qty: 1, price: 95000, total: 95000 },
+        { itemNo: "02086", code: "2085", name: "مانشستر طويل فضي", unit: "كروز", warehouse: "1", qty: 1, price: 77000, total: 77000 },
+        { itemNo: "02074", code: "2074", name: "كينغ دوم كوين ابيض", unit: "كروز", warehouse: "1", qty: 1, price: 88000, total: 88000 },
+        { itemNo: "02163", code: "", name: "معسل فاخر تفاحتين مثلج", unit: "كروز", warehouse: "1", qty: 0.5, price: 233000, total: 116500 },
+        { itemNo: "03002", code: "", name: "عرق ريان نص ليتر", unit: "نص ليتر", warehouse: "1", qty: 10, price: 26000, total: 260000 }
+      ],
+      totalAmount: 1230000
+    }
+  ];
+
+  var state = {
+    isAdmin: false,
+    products: [],
+    orders: [],
+    cart: {},
+    selectedCategory: "الكل",
+    searchQuery: "",
+    adminFilter: "all",
+    selectedOrderId: null
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  function toast(msg) {
+    var el = $("toast");
+    el.textContent = msg;
+    el.style.display = "block";
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(function () { el.style.display = "none"; }, 2600);
+  }
+
+  function esc(str) {
+    return String(str === undefined || str === null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function fmtNum(n) {
+    var x = Number(n) || 0;
+    return x.toLocaleString("en-US");
+  }
+
+  function fmtQty(n) {
+    var x = Number(n) || 0;
+    return x.toFixed(2);
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return iso;
+    var y = d.getFullYear();
+    var m = ("0" + (d.getMonth() + 1)).slice(-2);
+    var day = ("0" + d.getDate()).slice(-2);
+    return y + "/" + m + "/" + day;
+  }
+
+  function fmtTime(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    var h = ("0" + d.getHours()).slice(-2);
+    var min = ("0" + d.getMinutes()).slice(-2);
+    return h + ":" + min;
+  }
+
+  function statusLabel(st) {
+    if (st === "new") return { text: "جديد", cls: "b-new" };
+    if (st === "received") return { text: "تم الاستلام", cls: "b-received" };
+    if (st === "prepared") return { text: "تم التجهيز", cls: "b-prepared" };
+    if (st === "approved") return { text: "معتمد ومُسعّر", cls: "b-approved" };
+    return { text: st, cls: "b-new" };
+  }
+
+  // --- Local fallback storage ---
+  function loadLocalProducts() {
+    try {
+      var raw = localStorage.getItem("saghbini_local_products");
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    localStorage.setItem("saghbini_local_products", JSON.stringify(DEFAULT_PRODUCTS));
+    return DEFAULT_PRODUCTS.slice();
+  }
+
+  function saveLocalProducts(list) {
+    localStorage.setItem("saghbini_local_products", JSON.stringify(list));
+  }
+
+  function loadLocalOrders() {
+    try {
+      var raw = localStorage.getItem("saghbini_local_orders");
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    localStorage.setItem("saghbini_local_orders", JSON.stringify(DEMO_ORDERS));
+    return DEMO_ORDERS.slice();
+  }
+
+  function saveLocalOrders(list) {
+    localStorage.setItem("saghbini_local_orders", JSON.stringify(list));
+  }
+
+  // --- Data Loading ---
+  function updateConnBadge() {
+    var b = $("connBadge");
+    if (SAGHBINI_API.isCloudConfigured()) {
+      b.textContent = "متصل بالسحابة";
+      b.style.background = "rgba(16,185,129,0.22)";
+      b.style.color = "#6ee7b7";
+    } else {
+      b.textContent = "وضع تجريبي محلي";
+    }
+  }
+
+  function fetchProducts() {
+    if (!SAGHBINI_API.isCloudConfigured()) {
+      state.products = loadLocalProducts();
+      renderCategories();
+      renderProducts();
+      renderAdminProducts();
+      return Promise.resolve();
+    }
+    return SAGHBINI_API.getProducts().then(function (res) {
+      state.products = res.products || [];
+      renderCategories();
+      renderProducts();
+      renderAdminProducts();
+    }).catch(function () {
+      state.products = loadLocalProducts();
+      renderCategories();
+      renderProducts();
+      renderAdminProducts();
+    });
+  }
+
+  function fetchOrders() {
+    var phone = ($("custPhone").value || localStorage.getItem("saghbini_cust_phone") || "").trim();
+    if (!SAGHBINI_API.isCloudConfigured()) {
+      var all = loadLocalOrders();
+      state.orders = state.isAdmin ? all : all.filter(function (o) {
+        return !phone || o.customerPhone === phone;
+      });
+      renderMyOrders();
+      renderAdminOrders();
+      return Promise.resolve();
+    }
+    return SAGHBINI_API.getOrders(state.isAdmin ? "" : phone).then(function (res) {
+      state.orders = res.orders || [];
+      renderMyOrders();
+      renderAdminOrders();
+    }).catch(function () {
+      toast("تعذر تحديث الطلبات من السيرفر");
+    });
+  }
+
+  // --- Customer Rendering ---
+  function renderCategories() {
+    var cats = ["الكل"];
+    state.products.forEach(function (p) {
+      var c = p.category || "عام";
+      if (cats.indexOf(c) === -1) cats.push(c);
+    });
+    var html = cats.map(function (c) {
+      var active = state.selectedCategory === c ? " active" : "";
+      return '<button type="button" class="chip' + active + '" data-cat="' + esc(c) + '">' + esc(c) + "</button>";
+    }).join("");
+    $("categoryChips").innerHTML = html;
+    var btns = $("categoryChips").querySelectorAll(".chip");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].onclick = function () {
+        state.selectedCategory = this.getAttribute("data-cat");
+        renderCategories();
+        renderProducts();
+      };
+    }
+  }
+
+  function renderProducts() {
+    var q = state.searchQuery.trim().toLowerCase();
+    var list = state.products.filter(function (p) {
+      var matchCat = state.selectedCategory === "الكل" || (p.category || "عام") === state.selectedCategory;
+      var matchQ = !q || (p.name || "").toLowerCase().indexOf(q) !== -1 || String(p.itemNo || "").indexOf(q) !== -1;
+      return matchCat && matchQ;
+    });
+    if (!list.length) {
+      $("productsList").innerHTML = '<div style="text-align:center;color:#5f6f6a;padding:18px;">لا توجد أصناف مطابقة</div>';
+      return;
+    }
+    $("productsList").innerHTML = list.map(function (p) {
+      var qty = state.cart[p.itemNo] || 0;
+      return (
+        '<div class="product-row">' +
+          '<div class="prod-info">' +
+            '<div class="prod-name">' + esc(p.name) + "</div>" +
+            '<div class="prod-meta">رقم: ' + esc(p.itemNo) + " • الوحدة: " + esc(p.unit) + "</div>" +
+          "</div>" +
+          '<div class="qty-box">' +
+            '<button type="button" class="qty-btn" data-act="dec" data-id="' + esc(p.itemNo) + '">−</button>' +
+            '<span class="qty-val">' + (qty ? qty : 0) + "</span>" +
+            '<button type="button" class="qty-btn" data-act="inc" data-id="' + esc(p.itemNo) + '">+</button>' +
+            '<button type="button" class="qty-btn qty-half" data-act="half" data-id="' + esc(p.itemNo) + '">+0.5</button>' +
+          "</div>" +
+        "</div>"
+      );
+    }).join("");
+
+    var qBtns = $("productsList").querySelectorAll(".qty-btn");
+    for (var i = 0; i < qBtns.length; i++) {
+      qBtns[i].onclick = function () {
+        var id = this.getAttribute("data-id");
+        var act = this.getAttribute("data-act");
+        var cur = Number(state.cart[id]) || 0;
+        if (act === "inc") cur = Math.round((cur + 1) * 100) / 100;
+        if (act === "half") cur = Math.round((cur + 0.5) * 100) / 100;
+        if (act === "dec") cur = Math.max(0, Math.round((cur - 0.5) * 100) / 100);
+        if (cur <= 0) delete state.cart[id]; else state.cart[id] = cur;
+        renderProducts();
+        renderCartBar();
+      };
+    }
+  }
+
+  function renderCartBar() {
+    var keys = Object.keys(state.cart);
+    if (!keys.length || state.isAdmin) {
+      $("cartBar").classList.add("hidden");
+      return;
+    }
+    var sum = 0;
+    keys.forEach(function (k) { sum += Number(state.cart[k]) || 0; });
+    $("cartCount").textContent = keys.length;
+    $("cartQtySum").textContent = Math.round(sum * 100) / 100;
+    $("cartBar").classList.remove("hidden");
+  }
+
+  function renderMyOrders() {
+    $("myOrdersCount").textContent = state.orders.length;
+    if (!state.orders.length) {
+      $("myOrdersList").innerHTML = '<div class="card" style="text-align:center;color:#5f6f6a;">لا توجد طلبات مسجلة بعد</div>';
+      return;
+    }
+    var stageOrder = ["new", "received", "prepared", "approved"];
+    var stageNames = ["تم الإرسال", "تم الاستلام", "تم التجهيز", "معتمد ومُسعّر"];
+
+    $("myOrdersList").innerHTML = state.orders.map(function (o) {
+      var st = statusLabel(o.status);
+      var curIdx = stageOrder.indexOf(o.status);
+      if (curIdx === -1) curIdx = 0;
+      var stepsHtml = stageOrder.map(function (s, idx) {
+        var cls = idx < curIdx ? "done" : (idx === curIdx ? "current" : "");
+        return '<div class="step ' + cls + '">' + stageNames[idx] + "</div>";
+      }).join("");
+
+      var showPrices = o.status === "approved";
+      var itemsHtml = (o.items || []).map(function (it) {
+        return (
+          '<div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid #f0f3f2;">' +
+            "<span>" + esc(it.name) + " (" + it.qty + " " + esc(it.unit) + ")</span>" +
+            "<strong>" + (showPrices ? fmtNum(it.total) + " ل.س" : "بانتظار التسعير") + "</strong>" +
+          "</div>"
+        );
+      }).join("");
+
+      return (
+        '<div class="card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">' +
+            "<strong>فاتورة #" + esc(o.invoiceNo) + "</strong>" +
+            '<span class="badge ' + st.cls + '">' + st.text + "</span>" +
+          "</div>" +
+          '<div style="font-size:11px;color:#5f6f6a;margin-bottom:6px;">التاريخ: ' + fmtDate(o.createdAt) + " " + fmtTime(o.createdAt) + "</div>" +
+          '<div class="stepper">' + stepsHtml + "</div>" +
+          itemsHtml +
+          (showPrices ? '<div style="margin-top:8px;text-align:left;font-weight:bold;color:#0f1c19;">الإجمالي المعتمد: ' + fmtNum(o.totalAmount) + " ل.س</div>" : "") +
+        "</div>"
+      );
+    }).join("");
+  }
+
+  // --- Admin Rendering ---
+  function renderAdminOrders() {
+    if (!state.isAdmin) return;
+    var filters = [
+      { id: "all", label: "الكل" },
+      { id: "new", label: "جديد" },
+      { id: "received", label: "تم الاستلام" },
+      { id: "prepared", label: "تم التجهيز" },
+      { id: "approved", label: "معتمد" }
+    ];
+    $("adminFilterChips").innerHTML = filters.map(function (f) {
+      var act = state.adminFilter === f.id ? " active" : "";
+      return '<button type="button" class="chip' + act + '" data-flt="' + f.id + '">' + f.label + "</button>";
+    }).join("");
+    var fBtns = $("adminFilterChips").querySelectorAll(".chip");
+    for (var i = 0; i < fBtns.length; i++) {
+      fBtns[i].onclick = function () {
+        state.adminFilter = this.getAttribute("data-flt");
+        renderAdminOrders();
+      };
+    }
+
+    var filtered = state.orders.filter(function (o) {
+      return state.adminFilter === "all" || o.status === state.adminFilter;
+    });
+
+    if (!filtered.length) {
+      $("adminOrdersList").innerHTML = '<div class="card" style="text-align:center;color:#5f6f6a;">لا توجد طلبات ضمن هذا التصنيف</div>';
+      $("adminOrderDetail").innerHTML = "";
+      return;
+    }
+
+    if (!state.selectedOrderId || !filtered.some(function (o) { return o.id === state.selectedOrderId; })) {
+      state.selectedOrderId = filtered[0].id;
+    }
+
+    $("adminOrdersList").innerHTML = filtered.map(function (o) {
+      var st = statusLabel(o.status);
+      var sel = o.id === state.selectedOrderId ? " card-dark" : "";
+      return (
+        '<div class="card' + sel + '" data-oid="' + esc(o.id) + '" style="cursor:pointer;padding:12px;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+            "<div>" +
+              "<strong>فاتورة #" + esc(o.invoiceNo) + " — " + esc(o.customerName) + "</strong>" +
+              '<div style="font-size:11px;opacity:0.8;margin-top:2px;">' + fmtDate(o.createdAt) + " • " + (o.items ? o.items.length : 0) + " بنود • " + fmtNum(o.totalAmount) + " ل.س</div>" +
+            "</div>" +
+            '<span class="badge ' + st.cls + '">' + st.text + "</span>" +
+          "</div>" +
+        "</div>"
+      );
+    }).join("");
+
+    var oCards = $("adminOrdersList").querySelectorAll("[data-oid]");
+    for (var j = 0; j < oCards.length; j++) {
+      oCards[j].onclick = function () {
+        state.selectedOrderId = this.getAttribute("data-oid");
+        renderAdminOrders();
+      };
+    }
+
+    var cur = filtered.filter(function (o) { return o.id === state.selectedOrderId; })[0];
+    renderAdminOrderDetail(cur);
+  }
+
+  function renderAdminOrderDetail(order) {
+    if (!order) { $("adminOrderDetail").innerHTML = ""; return; }
+    var st = statusLabel(order.status);
+
+    var tableRows = order.items.map(function (it, idx) {
+      return (
+        "<tr>" +
+          "<td>" + esc(it.itemNo) + "</td>" +
+          "<td>" + esc(it.code) + "</td>" +
+          "<td><strong>" + esc(it.name) + "</strong></td>" +
+          "<td>" + esc(it.unit) + "</td>" +
+          '<td><input type="number" step="0.5" min="0" class="num-input adm-qty" data-idx="' + idx + '" value="' + it.qty + '"></td>' +
+          '<td><input type="number" step="500" min="0" class="num-input adm-price" data-idx="' + idx + '" value="' + it.price + '"></td>' +
+          '<td class="adm-line-total" data-idx="' + idx + '"><strong>' + fmtNum(it.total) + "</strong></td>" +
+        "</tr>"
+      );
+    }).join("");
+
+    var mobileCards = order.items.map(function (it, idx) {
+      return (
+        '<div class="m-item-card">' +
+          '<div class="m-item-top">' +
+            "<div><strong>" + esc(it.name) + '</strong><div style="font-size:11px;color:#5f6f6a;">رقم: ' + esc(it.itemNo) + (it.code ? " • كود: " + esc(it.code) : "") + " • " + esc(it.unit) + "</div></div>" +
+          "</div>" +
+          '<div class="m-item-inputs">' +
+            '<div><label style="font-size:11px;color:#5f6f6a;">الكمية</label><input type="number" step="0.5" min="0" class="num-input adm-qty" data-idx="' + idx + '" value="' + it.qty + '"></div>' +
+            '<div><label style="font-size:11px;color:#5f6f6a;">السعر</label><input type="number" step="500" min="0" class="num-input adm-price" data-idx="' + idx + '" value="' + it.price + '"></div>' +
+            '<div><label style="font-size:11px;color:#5f6f6a;">الإجمالي</label><div class="adm-line-total" data-idx="' + idx + '" style="font-weight:bold;padding:6px 0;">' + fmtNum(it.total) + "</div></div>" +
+          "</div>" +
+        "</div>"
+      );
+    }).join("");
+
+    $("adminOrderDetail").innerHTML = (
+      '<div class="card">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">' +
+          "<div>" +
+            '<strong style="font-size:15px;">تفاصيل فاتورة #' + esc(order.invoiceNo) + " – " + esc(order.customerName) + "</strong>" +
+            '<div style="font-size:11px;color:#5f6f6a;">موبايل: ' + esc(order.customerPhone || "-") + " • المستودع: 1 • التاريخ: " + fmtDate(order.createdAt) + "</div>" +
+          "</div>" +
+          '<span class="badge ' + st.cls + '">' + st.text + "</span>" +
+        "</div>" +
+
+        '<div class="status-actions">' +
+          '<button id="btnMarkReceived" type="button" class="btn btn-outline">تم الاستلام' + (order.receivedAt ? " (" + fmtTime(order.receivedAt) + ")" : "") + "</button>" +
+          '<button id="btnMarkPrepared" type="button" class="btn btn-emerald">تم التجهيز' + (order.preparedAt ? " (" + fmtTime(order.preparedAt) + ")" : "") + "</button>" +
+          '<button id="btnMarkApproved" type="button" class="btn btn-dark">اعتماد وتسعير' + (order.approvedAt ? " (" + fmtTime(order.approvedAt) + ")" : "") + "</button>" +
+        "</div>" +
+
+        '<div class="desktop-table-wrap">' +
+          '<table class="admin-table">' +
+            "<thead><tr><th>رقم المادة</th><th>كود</th><th>اسم المادة</th><th>الوحدة</th><th>الكمية</th><th>سعر إفرادي</th><th>الإجمالي</th></tr></thead>" +
+            "<tbody>" + tableRows + "</tbody>" +
+          "</table>" +
+        "</div>" +
+        '<div class="mobile-items">' + mobileCards + "</div>" +
+
+        '<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:2px solid #edf1ef;margin-top:6px;">' +
+          "<span>الإجمالي النهائي:</span>" +
+          '<strong id="admGrandTotal" style="font-size:16px;color:#0f1c19;">' + fmtNum(order.totalAmount) + " ل.س</strong>" +
+        "</div>" +
+
+        '<div class="export-actions">' +
+          '<button id="btnCopyRasheed" type="button" class="btn btn-gold">نسخ للرشيد (Ctrl+V)</button>' +
+          '<button id="btnExportXls" type="button" class="btn btn-emerald">تصدير Excel (.xls)</button>' +
+          '<button id="btnExportCsv" type="button" class="btn btn-outline">تصدير CSV</button>' +
+          '<button id="btnPreviewReceipt" type="button" class="btn btn-dark">معاينة وطباعة وصل (80mm)</button>' +
+        "</div>" +
+      "</div>"
+    );
+
+    function syncItemChange(idx, field, val) {
+      var num = Number(val) || 0;
+      order.items[idx][field] = num;
+      order.items[idx].total = Math.round((Number(order.items[idx].qty) || 0) * (Number(order.items[idx].price) || 0));
+      order.totalAmount = order.items.reduce(function (s, x) { return s + (Number(x.total) || 0); }, 0);
+      var tEls = $("adminOrderDetail").querySelectorAll('.adm-line-total[data-idx="' + idx + '"]');
+      for (var k = 0; k < tEls.length; k++) tEls[k].innerHTML = "<strong>" + fmtNum(order.items[idx].total) + "</strong>";
+      var sameInputs = $("adminOrderDetail").querySelectorAll((field === "qty" ? ".adm-qty" : ".adm-price") + '[data-idx="' + idx + '"]');
+      for (var m = 0; m < sameInputs.length; m++) {
+        if (sameInputs[m].value !== String(val)) sameInputs[m].value = val;
+      }
+      $("admGrandTotal").textContent = fmtNum(order.totalAmount) + " ل.س";
+    }
+
+    var qtyInputs = $("adminOrderDetail").querySelectorAll(".adm-qty");
+    for (var i = 0; i < qtyInputs.length; i++) {
+      qtyInputs[i].oninput = function () { syncItemChange(Number(this.getAttribute("data-idx")), "qty", this.value); };
+    }
+    var priceInputs = $("adminOrderDetail").querySelectorAll(".adm-price");
+    for (var j = 0; j < priceInputs.length; j++) {
+      priceInputs[j].oninput = function () { syncItemChange(Number(this.getAttribute("data-idx")), "price", this.value); };
+    }
+
+    function saveOrderPatch(newStatus) {
+      var cleanItems = order.items.filter(function (x) { return Number(x.qty) > 0; });
+      if (!SAGHBINI_API.isCloudConfigured()) {
+        var all = loadLocalOrders();
+        var now = new Date().toISOString();
+        for (var idx = 0; idx < all.length; idx++) {
+          if (all[idx].id === order.id) {
+            all[idx].items = cleanItems;
+            all[idx].totalAmount = cleanItems.reduce(function (s, x) { return s + x.total; }, 0);
+            all[idx].status = newStatus;
+            if (newStatus === "received") all[idx].receivedAt = now;
+            if (newStatus === "prepared") all[idx].preparedAt = now;
+            if (newStatus === "approved") all[idx].approvedAt = now;
+            break;
+          }
+        }
+        saveLocalOrders(all);
+        state.orders = all;
+        toast("تم تحديث الحالة بنجاح");
+        renderAdminOrders();
+        return;
+      }
+      SAGHBINI_API.updateOrder(order.id, { status: newStatus, items: cleanItems }).then(function () {
+        toast("تم التحديث وإرسال إشعار للزبون");
+        fetchOrders();
+      }).catch(function (e) { toast(e.message || "خطأ في التحديث"); });
+    }
+
+    $("btnMarkReceived").onclick = function () { saveOrderPatch("received"); };
+    $("btnMarkPrepared").onclick = function () { saveOrderPatch("prepared"); };
+    $("btnMarkApproved").onclick = function () { saveOrderPatch("approved"); };
+
+    // Al-Rasheed Export Helpers (8 exact columns)
+    function rasheedRows() {
+      return order.items.filter(function (x) { return Number(x.qty) > 0; }).map(function (it) {
+        return [
+          it.itemNo || "",
+          it.code || "",
+          it.name || "",
+          it.unit || "كروز",
+          it.warehouse || "1",
+          fmtQty(it.qty),
+          String(it.price || 0),
+          String(it.total || 0)
+        ];
+      });
+    }
+
+    $("btnCopyRasheed").onclick = function () {
+      var tsv = rasheedRows().map(function (r) { return r.join("\t"); }).join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(tsv).then(function () {
+          toast("تم النسخ بصيغة الرشيد! الصق داخل الفاتورة بـ Ctrl+V");
+        });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = tsv;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        toast("تم النسخ بصيغة الرشيد!");
+      }
+    };
+
+    $("btnExportCsv").onclick = function () {
+      var header = ["رقم المادة", "كود المادة", "اسم المادة", "الوحدة", "ر.م", "الكمية", "سعر إفرادي", "الإجمالي"];
+      var lines = [header].concat(rasheedRows()).map(function (r) {
+        return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(",");
+      }).join("\r\n");
+      var blob = new Blob(["\uFEFF" + lines], { type: "text/csv;charset=utf-8;" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "rasheed_invoice_" + order.invoiceNo + ".csv";
+      a.click();
+    };
+
+    $("btnExportXls").onclick = function () {
+      var header = ["رقم المادة", "كود المادة", "اسم المادة", "الوحدة", "ر.م", "الكمية", "سعر إفرادي", "الإجمالي"];
+      var rows = [header].concat(rasheedRows()).map(function (r, idx) {
+        var tag = idx === 0 ? "th" : "td";
+        return "<tr>" + r.map(function (c) { return "<" + tag + ' style="mso-number-format:\@;">' + esc(c) + "</" + tag + ">"; }).join("") + "</tr>";
+      }).join("");
+      var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body dir="rtl"><table border="1">' + rows + "</table></body></html>";
+      var blob = new Blob(["\uFEFF" + html], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "rasheed_invoice_" + order.invoiceNo + ".xls";
+      a.click();
+    };
+
+    $("btnPreviewReceipt").onclick = function () {
+      var validItems = order.items.filter(function (x) { return Number(x.qty) > 0; });
+      var qtySum = validItems.reduce(function (s, x) { return s + (Number(x.qty) || 0); }, 0);
+      var rowsHtml = validItems.map(function (it) {
+        return (
+          "<tr>" +
+            "<td>" + esc(it.name) + "</td>" +
+            "<td>" + fmtQty(it.qty) + "</td>" +
+            "<td>" + fmtNum(it.price) + "</td>" +
+            "<td>" + fmtNum(it.total) + "</td>" +
+          "</tr>"
+        );
+      }).join("");
+      var receiptHtml = (
+        '<div class="receipt-box">' +
+          "<h3>مؤسسة السغبيني التجارية</h3>" +
+          '<div class="r-sub">فرع صلخد • أرضي: 380279</div>' +
+          '<div class="r-meta">' +
+            "<div><strong>رقم الفاتورة:</strong> " + esc(order.invoiceNo) + "</div>" +
+            "<div><strong>التاريخ:</strong> " + fmtDate(order.createdAt) + " " + fmtTime(order.createdAt) + "</div>" +
+            "<div><strong>اسم الزبون:</strong> " + esc(order.customerName) + "</div>" +
+          "</div>" +
+          "<table><thead><tr><th>الصنف</th><th>الكمية</th><th>السعر</th><th>القيمة</th></tr></thead><tbody>" + rowsHtml + "</tbody></table>" +
+          '<div class="r-foot">' +
+            '<div style="display:flex;justify-content:space-between;"><span>عدد البنود: ' + validItems.length + "</span><span>مجموع الكمية: " + fmtQty(qtySum) + "</span></div>" +
+            '<div style="display:flex;justify-content:space-between;font-weight:bold;font-size:14px;margin-top:4px;"><span>الإجمالي:</span><span>' + fmtNum(order.totalAmount) + " ل.س</span></div>" +
+          "</div>" +
+          '<div class="r-center">خدمة الزبائن: 0997926150<br>المؤسسة دائماً في خدمتكم</div>' +
+        "</div>"
+      );
+      $("receiptModalContent").innerHTML = receiptHtml;
+      $("receiptPrintArea").innerHTML = receiptHtml;
+      $("receiptModal").classList.add("open");
+    };
+  }
+
+  function renderAdminProducts() {
+    $("adminProdCount").textContent = state.products.length;
+    $("adminProductsList").innerHTML = state.products.map(function (p) {
+      return (
+        '<div style="display:flex;justify-content:space-between;font-size:12px;padding:7px 0;border-bottom:1px solid #edf1ef;">' +
+          "<div><strong>" + esc(p.name) + '</strong> <span style="color:#5f6f6a;">(' + esc(p.itemNo) + (p.code ? " / " + esc(p.code) : "") + ")</span></div>" +
+          "<div>" + fmtNum(p.price) + " ل.س</div>" +
+        "</div>"
+      );
+    }).join("");
+  }
+
+  // --- Hidden Admin 5-Tap Trigger ---
+  var tapCount = 0;
+  var tapTimer = null;
+  $("brandLogoTap").onclick = function () {
+    tapCount++;
+    clearTimeout(tapTimer);
+    tapTimer = setTimeout(function () { tapCount = 0; }, 2000);
+    if (tapCount >= 5) {
+      tapCount = 0;
+      if (state.isAdmin) return;
+      $("adminPassInput").value = "";
+      $("adminLoginModal").classList.add("open");
+      setTimeout(function () { $("adminPassInput").focus(); }, 100);
+    }
+  };
+
+  function enterAdminMode() {
+    state.isAdmin = true;
+    $("customerView").classList.add("hidden");
+    $("adminView").classList.remove("hidden");
+    $("btnAdminExit").classList.remove("hidden");
+    $("apiBaseInput").value = SAGHBINI_API.getBase();
+    fetchProducts();
+    fetchOrders();
+  }
+
+  $("btnDoAdminLogin").onclick = function () {
+    var pass = $("adminPassInput").value.trim();
+    if (!pass) { toast("أدخل رمز المرور"); return; }
+    if (!SAGHBINI_API.isCloudConfigured()) {
+      if (pass === "1234") {
+        $("adminLoginModal").classList.remove("open");
+        enterAdminMode();
+        toast("مرحباً بك في لوحة الموزّع (وضع تجريبي)");
+      } else {
+        toast("رمز المرور غير صحيح (الافتراضي: 1234)");
+      }
+      return;
+    }
+    SAGHBINI_API.loginAdmin(pass).then(function () {
+      $("adminLoginModal").classList.remove("open");
+      enterAdminMode();
+      toast("تم تسجيل دخول الأدمن بنجاح");
+    }).catch(function (e) {
+      toast(e.message || "رمز المرور غير صحيح");
+    });
+  };
+
+  $("btnCancelAdminLogin").onclick = function () { $("adminLoginModal").classList.remove("open"); };
+  $("btnAdminExit").onclick = function () {
+    state.isAdmin = false;
+    SAGHBINI_API.clearToken();
+    $("adminView").classList.add("hidden");
+    $("customerView").classList.remove("hidden");
+    $("btnAdminExit").classList.add("hidden");
+    fetchOrders();
+    renderCartBar();
+  };
+
+  // --- Customer Actions ---
+  $("tabShopBtn").onclick = function () {
+    $("tabShopBtn").classList.add("active");
+    $("tabMyOrdersBtn").classList.remove("active");
+    $("custShopTab").classList.remove("hidden");
+    $("custOrdersTab").classList.add("hidden");
+  };
+  $("tabMyOrdersBtn").onclick = function () {
+    $("tabMyOrdersBtn").classList.add("active");
+    $("tabShopBtn").classList.remove("active");
+    $("custOrdersTab").classList.remove("hidden");
+    $("custShopTab").classList.add("hidden");
+    fetchOrders();
+  };
+
+  $("searchInput").oninput = function () {
+    state.searchQuery = this.value;
+    renderProducts();
+  };
+
+  $("btnClearCart").onclick = function () {
+    state.cart = {};
+    renderProducts();
+    renderCartBar();
+  };
+
+  $("btnRepeatLast").onclick = function () {
+    if (!state.orders.length) { toast("لا يوجد طلب سابق لتكراره"); return; }
+    var last = state.orders[0];
+    state.cart = {};
+    (last.items || []).forEach(function (it) { state.cart[it.itemNo] = it.qty; });
+    renderProducts();
+    renderCartBar();
+    toast("تمت تعبئة السلة من آخر طلب");
+  };
+
+  $("btnSubmitOrder").onclick = function () {
+    var name = $("custName").value.trim();
+    var phone = $("custPhone").value.trim();
+    if (!name || !phone) { toast("يرجى إدخال اسم المحل ورقم الموبايل"); return; }
+    localStorage.setItem("saghbini_cust_name", name);
+    localStorage.setItem("saghbini_cust_phone", phone);
+
+    var items = Object.keys(state.cart).map(function (itemNo) {
+      var p = state.products.filter(function (x) { return x.itemNo === itemNo; })[0] || {};
+      return { itemNo: itemNo, name: p.name || "", qty: state.cart[itemNo] };
+    });
+
+    if (!SAGHBINI_API.isCloudConfigured()) {
+      var all = loadLocalOrders();
+      var lastNo = all.length ? Math.max.apply(null, all.map(function (o) { return Number(o.invoiceNo) || 7210; })) : 7210;
+      var invNo = lastNo + 1;
+      var fullItems = items.map(function (i) {
+        var p = state.products.filter(function (x) { return x.itemNo === i.itemNo; })[0] || {};
+        var pr = Number(p.price) || 0;
+        return {
+          itemNo: i.itemNo, code: p.code || "", name: p.name || i.name,
+          unit: p.unit || "كروز", warehouse: p.warehouse || "1",
+          qty: i.qty, price: pr, total: Math.round(i.qty * pr)
+        };
+      });
+      var newOrd = {
+        id: "ORD-" + invNo, invoiceNo: invNo, customerName: name, customerPhone: phone,
+        accountNo: "", status: "new", createdAt: new Date().toISOString(),
+        receivedAt: null, preparedAt: null, approvedAt: null,
+        items: fullItems, totalAmount: fullItems.reduce(function (s, x) { return s + x.total; }, 0)
+      };
+      all.unshift(newOrd);
+      saveLocalOrders(all);
+      state.cart = {};
+      renderProducts();
+      renderCartBar();
+      fetchOrders();
+      toast("تم إرسال الطلب #" + invNo + " بنجاح!");
+      $("tabMyOrdersBtn").click();
+      return;
+    }
+
+    SAGHBINI_API.createOrder({ customerName: name, customerPhone: phone, items: items }).then(function (res) {
+      state.cart = {};
+      renderProducts();
+      renderCartBar();
+      fetchOrders();
+      toast("تم إرسال الطلب #" + (res.order ? res.order.invoiceNo : "") + " بنجاح!");
+      $("tabMyOrdersBtn").click();
+    }).catch(function (e) { toast(e.message || "تعذر إرسال الطلب"); });
+  };
+
+  $("btnRefreshCustOrders").onclick = fetchOrders;
+  $("btnRefreshAdmin").onclick = fetchOrders;
+
+  // --- Admin Tabs & Import ---
+  $("admTabOrdersBtn").onclick = function () {
+    $("admTabOrdersBtn").classList.add("active");
+    $("admTabProductsBtn").classList.remove("active");
+    $("admOrdersTab").classList.remove("hidden");
+    $("admProductsTab").classList.add("hidden");
+  };
+  $("admTabProductsBtn").onclick = function () {
+    $("admTabProductsBtn").classList.add("active");
+    $("admTabOrdersBtn").classList.remove("active");
+    $("admProductsTab").classList.remove("hidden");
+    $("admOrdersTab").classList.add("hidden");
+  };
+
+  $("btnSaveApiBase").onclick = function () {
+    SAGHBINI_API.setBase($("apiBaseInput").value);
+    updateConnBadge();
+    toast("تم حفظ رابط السيرفر");
+    fetchProducts();
+    fetchOrders();
+  };
+
+  function parseAndMergeLines(rawText) {
+    var lines = String(rawText || "").split(/\r?\n/).filter(function (l) { return l.trim().length > 0; });
+    var items = [];
+    lines.forEach(function (line) {
+      var sep = line.indexOf("\t") !== -1 ? "\t" : ",";
+      var cols = line.split(sep).map(function (c) { return c.replace(/^"|"$/g, "").trim(); });
+      if (!cols[0] || cols[0].indexOf("رقم") !== -1) return;
+      items.push({
+        itemNo: cols[0],
+        code: cols[1] || "",
+        name: cols[2] || cols[0],
+        unit: cols[3] || "كروز",
+        warehouse: cols[4] || "1",
+        price: Number(cols[5]) || 0,
+        category: cols[6] || "دخان"
+      });
+    });
+    if (!items.length) { toast("لم يتم العثور على أصناف صالحة"); return; }
+
+    if (!SAGHBINI_API.isCloudConfigured()) {
+      var map = {};
+      state.products.forEach(function (p) { map[p.itemNo] = p; });
+      items.forEach(function (it) { map[it.itemNo] = it; });
+      var merged = Object.keys(map).map(function (k) { return map[k]; });
+      saveLocalProducts(merged);
+      state.products = merged;
+      renderCategories();
+      renderProducts();
+      renderAdminProducts();
+      toast("تم دمج " + items.length + " صنف بنجاح");
+      return;
+    }
+    SAGHBINI_API.importProducts(items).then(function (res) {
+      state.products = res.products || state.products;
+      renderCategories();
+      renderProducts();
+      renderAdminProducts();
+      toast("تمت الإضافة: " + res.added + " • التحديث: " + res.updated);
+    }).catch(function (e) { toast(e.message || "خطأ في الاستيراد"); });
+  }
+
+  $("btnPasteImport").onclick = function () {
+    parseAndMergeLines($("pasteImportText").value);
+    $("pasteImportText").value = "";
+  };
+
+  $("csvFileInput").onchange = function (e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () { parseAndMergeLines(reader.result); };
+    reader.readAsText(file, "UTF-8");
+  };
+
+  $("btnAddSingleProd").onclick = function () {
+    var itemNo = $("pItemNo").value.trim();
+    var name = $("pName").value.trim();
+    if (!itemNo || !name) { toast("رقم المادة واسم المادة مطلوبان"); return; }
+    var line = [itemNo, $("pCode").value.trim(), name, $("pUnit").value.trim() || "كروز", "1", $("pPrice").value || "0", $("pCat").value.trim() || "دخان"].join("\t");
+    parseAndMergeLines(line);
+    $("pItemNo").value = ""; $("pCode").value = ""; $("pName").value = "";
+  };
+
+  // --- Custom Logo ---
+  var savedLogo = localStorage.getItem("saghbini_custom_logo");
+  if (savedLogo) $("headerLogoImg").src = savedLogo;
+
+  $("logoFileInput").onchange = function (e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      localStorage.setItem("saghbini_custom_logo", reader.result);
+      $("headerLogoImg").src = reader.result;
+      toast("تم تحديث الشعار بنجاح");
+    };
+    reader.readAsDataURL(file);
+  };
+  $("btnResetLogo").onclick = function () {
+    localStorage.removeItem("saghbini_custom_logo");
+    $("headerLogoImg").src = "logo.svg";
+    toast("تمت استعادة الشعار الافتراضي");
+  };
+
+  // --- Print & Receipt Modal ---
+  $("btnPrintNow").onclick = function () { window.print(); };
+  $("btnCloseReceipt").onclick = function () { $("receiptModal").classList.remove("open"); };
+
+  // --- Push Notifications ---
+  $("btnCustPush").onclick = function () {
+    var phone = $("custPhone").value.trim();
+    if (!phone) { toast("أدخل رقم موبايلك أولاً لتفعيل الإشعارات"); return; }
+    SAGHBINI_API.enablePush("cust", phone).then(function () {
+      toast("تم تفعيل الإشعارات بنجاح");
+    }).catch(function (e) { toast(e.message); });
+  };
+  $("btnAdminPush").onclick = function () {
+    SAGHBINI_API.enablePush("admin", "").then(function () {
+      toast("تم تفعيل إشعارات الطلبات الجديدة للأدمن");
+    }).catch(function (e) { toast(e.message); });
+  };
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.addEventListener("message", function (event) {
+      if (event.data && event.data.type === "REFRESH_ORDERS") {
+        fetchOrders();
+      }
+    });
+  }
+
+  // --- Init ---
+  $("custName").value = localStorage.getItem("saghbini_cust_name") || "";
+  $("custPhone").value = localStorage.getItem("saghbini_cust_phone") || "";
+  updateConnBadge();
+  fetchProducts();
+  fetchOrders();
+})();
+</script>
+</body>
+</html>
